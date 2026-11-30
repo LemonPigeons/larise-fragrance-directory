@@ -10,14 +10,16 @@
 
   <!-- Google Search Console verification -->
   <meta name="google-site-verification" content="FXPvNAn9sFmfeXXQS02QiOzkchmqLBfPVbDxF-UHnQY">
-  <meta name="google-site-verification" content="feOIrBrJdL8YGsNmpUD04kmMnuPqZuQa5_p-3X8I0UU">
 
-  <!-- Open Graph metadata -->
+  <!-- Open Graph & Twitter Card metadata -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="LARISE Perfume Directory – Fragrance Cross-Reference">
   <meta property="og:description" content="An independent reference directory of 218 LARISE fragrance numbers and their reported designer and niche fragrance comparisons.">
   <meta property="og:url" content="https://lemonpigeons.github.io/larise-fragrance-directory/">
   <meta property="og:site_name" content="LARISE Fragrance Directory">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LARISE Perfume Directory – Fragrance Cross-Reference">
+  <meta name="twitter:description" content="An independent reference directory of 218 LARISE fragrance numbers and their reported designer and niche fragrance comparisons.">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -29,39 +31,19 @@
         "@id": "https://lemonpigeons.github.io/larise-fragrance-directory/#website",
         "url": "https://lemonpigeons.github.io/larise-fragrance-directory/",
         "name": "LARISE Fragrance Directory",
-        "description": "An independent reference directory for LARISE fragrance numbers and reported designer fragrance comparisons.",
+        "description": "An independent reference directory for LARISE fragrance numbers and reported designer and niche fragrance comparisons.",
         "inLanguage": "en"
       },
       {
-        "@type": "Dataset",
-        "@id": "https://lemonpigeons.github.io/larise-fragrance-directory/#dataset",
+        "@type": "CollectionPage",
+        "@id": "https://lemonpigeons.github.io/larise-fragrance-directory/#webpage",
         "url": "https://lemonpigeons.github.io/larise-fragrance-directory/",
-        "name": "LARISE Fragrance Number Cross-Reference",
-        "description": "An independent reference dataset containing 218 LARISE fragrance number comparisons across women's, men's, and niche or unisex fragrance categories.",
-        "keywords": [
-          "LARISE perfume numbers",
-          "LARISE fragrance list",
-          "perfume comparisons",
-          "fragrance cross-reference",
-          "designer fragrance comparisons"
-        ],
-        "inLanguage": "en",
-        "isAccessibleForFree": true,
-        "creator": {
-          "@type": "Organization",
-          "name": "Independent LARISE Fragrance Directory"
+        "name": "LARISE Perfume Directory – Fragrance Cross-Reference",
+        "description": "Independent reference directory of 218 LARISE fragrance numbers paired with designer and niche fragrance comparisons.",
+        "isPartOf": {
+          "@id": "https://lemonpigeons.github.io/larise-fragrance-directory/#website"
         },
-        "variableMeasured": [
-          "LARISE reference number",
-          "Fragrance category",
-          "Referenced fragrance brand",
-          "Referenced fragrance name"
-        ],
-        "distribution": {
-          "@type": "DataDownload",
-          "encodingFormat": "text/html",
-          "contentUrl": "https://lemonpigeons.github.io/larise-fragrance-directory/"
-        }
+        "inLanguage": "en"
       }
     ]
   }
@@ -99,7 +81,7 @@
     }
 
     header {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     .eyebrow {
@@ -142,6 +124,66 @@
     .quick-key strong {
       color: var(--accent);
       font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.84rem;
+      font-family: inherit;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--accent);
+      border-color: #c9c2b6;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     .table-wrapper {
@@ -193,6 +235,10 @@
       background-color: var(--row-hover);
     }
 
+    tbody tr.hidden {
+      display: none;
+    }
+
     td:first-child {
       font-weight: 600;
       color: var(--accent);
@@ -207,6 +253,14 @@
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
       white-space: nowrap;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
     .notes-section {
@@ -252,6 +306,12 @@
       color: var(--muted);
     }
 
+    footer a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     @media (max-width: 600px) {
       body {
         padding: 1.75rem 1rem;
@@ -285,9 +345,22 @@
     </header>
 
     <main>
+      <div class="controls" aria-label="Filter fragrance directory">
+        <div class="search-box">
+          <label for="search-input" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search by LARISE number, brand, or fragrance</label>
+          <input type="search" id="search-input" placeholder="Search number, brand, or fragrance..." autocomplete="off">
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by line">
+          <button type="button" class="filter-btn active" data-line="all">All (218)</button>
+          <button type="button" class="filter-btn" data-line="Women's">Women's (149)</button>
+          <button type="button" class="filter-btn" data-line="Men's">Men's (59)</button>
+          <button type="button" class="filter-btn" data-line="Niche &amp; Unisex">Niche &amp; Unisex (10)</button>
+        </div>
+      </div>
+
       <section aria-label="Fragrance Comparison Table" class="table-wrapper">
         <table>
-          <caption>All 218 LARISE reference numbers paired with their corresponding designer or niche fragrance.</caption>
+          <caption id="table-caption">Showing all 218 LARISE reference numbers paired with their corresponding designer or niche fragrance.</caption>
           <thead>
             <tr>
               <th scope="col">Number</th>
@@ -296,7 +369,7 @@
               <th scope="col">Equivalent Fragrance</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="directory-body">
             <tr><td>LARISE - 002</td><td><span class="tag">Women's</span></td><td>Kenzo</td><td>L&#x27;eau Par Kenzo</td></tr>
             <tr><td>LARISE - 003</td><td><span class="tag">Women's</span></td><td>Giorgio Armani</td><td>Idole d&#x27;Armani</td></tr>
             <tr><td>LARISE - 004</td><td><span class="tag">Women's</span></td><td>Bruno Banani</td><td>Bruno Banani Woman</td></tr>
@@ -506,7 +579,7 @@
             <tr><td>LARISE - 498</td><td><span class="tag">Men's</span></td><td>Jean Paul Gaultier</td><td>Scandal Man</td></tr>
             <tr><td>LARISE - 499</td><td><span class="tag">Men's</span></td><td>Amouage</td><td>Epic Man</td></tr>
             <tr><td>LARISE - 700</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Louis Vuitton</td><td>Imagination</td></tr>
-            <tr><td>LARISE - 701</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Amouage</td><td>Refelction Man</td></tr>
+            <tr><td>LARISE - 701</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Amouage</td><td>Reflection Man</td></tr>
             <tr><td>LARISE - 702</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Amouage</td><td>Interlude Man</td></tr>
             <tr><td>LARISE - 703</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Kilian</td><td>Angels Share</td></tr>
             <tr><td>LARISE - 704</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Tom Ford</td><td>Neroli Portofino</td></tr>
@@ -517,6 +590,7 @@
             <tr><td>LARISE - 709</td><td><span class="tag">Niche &amp; Unisex</span></td><td>Parfums de Marly</td><td>Layton</td></tr>
           </tbody>
         </table>
+        <p class="empty-state" id="empty-state">No matching fragrances found. Try another number, brand, or line filter.</p>
       </section>
 
       <section aria-label="About the LARISE fragrance directory" class="notes-section">
@@ -545,5 +619,57 @@
       <p><a href="llms.txt">AI-readable directory information</a></p>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('search-input');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const tbody = document.getElementById('directory-body');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const caption = document.getElementById('table-caption');
+      const emptyState = document.getElementById('empty-state');
+      const totalCount = rows.length;
+      let activeLine = 'all';
+
+      function filterRows() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const cells = row.querySelectorAll('td');
+          const lineText = cells[1].textContent.trim();
+          const rowText = row.textContent.toLowerCase();
+
+          const matchesLine = activeLine === 'all' || lineText === activeLine;
+          const matchesQuery = !query || rowText.includes(query);
+
+          if (matchesLine && matchesQuery) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        if (visibleCount === totalCount) {
+          caption.textContent = `Showing all ${totalCount} LARISE reference numbers paired with their corresponding designer or niche fragrance.`;
+        } else {
+          caption.textContent = `Showing ${visibleCount} of ${totalCount} LARISE reference numbers.`;
+        }
+      }
+
+      searchInput.addEventListener('input', filterRows);
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLine = btn.dataset.line;
+          filterRows();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
