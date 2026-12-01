@@ -72,12 +72,42 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 3.5rem 1.5rem;
+      padding: 3rem 1.5rem;
     }
 
     .container {
       max-width: 920px;
       margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.current {
+      color: var(--accent);
+      font-weight: 600;
     }
 
     header {
@@ -94,7 +124,7 @@
 
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.4rem;
+      font-size: 2.35rem;
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -103,10 +133,18 @@
     }
 
     .intro {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--muted);
-      max-width: 680px;
+      max-width: 700px;
       margin-bottom: 1.5rem;
+    }
+
+    .intro a,
+    .note-item a,
+    .info-card a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .quick-key {
@@ -119,6 +157,15 @@
       border-radius: 6px;
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .quick-key a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .quick-key a:hover strong {
+      text-decoration: underline;
     }
 
     .quick-key strong {
@@ -191,7 +238,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       overflow-x: auto;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
 
     table {
@@ -263,6 +310,34 @@
       font-size: 0.94rem;
     }
 
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.35rem;
+    }
+
+    .info-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
     .notes-section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -280,7 +355,7 @@
     }
 
     .note-item {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
 
     .note-item:last-child {
@@ -291,12 +366,22 @@
       font-size: 1rem;
       font-weight: 600;
       color: var(--accent);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
-    .note-item p {
+    .note-item p,
+    .note-item li {
       color: var(--muted);
       font-size: 0.94rem;
+    }
+
+    .note-item ul {
+      padding-left: 1.25rem;
+      margin-top: 0.45rem;
+    }
+
+    .note-item li {
+      margin-bottom: 0.35rem;
     }
 
     footer {
@@ -304,12 +389,21 @@
       border-top: 1px solid var(--border);
       font-size: 0.85rem;
       color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
     footer a {
       color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
     @media (max-width: 600px) {
@@ -331,23 +425,30 @@
 </head>
 <body>
   <div class="container">
+    <nav class="top-nav" aria-label="Directory navigation">
+      <div class="nav-links">
+        <a href="index.html" class="current">All Fragrances (218)</a> <a href="womens-fragrances.html">Women's Line (149)</a> <a href="mens-fragrances.html">Men's Line (59)</a> <a href="niche-unisex-fragrances.html">Niche &amp; Unisex (10)</a>
+      </div>
+      <a href="https://www.larise.com/de/" target="_blank" rel="noopener">Official L&#x27;ARISÉ Store &rarr;</a>
+    </nav>
+
     <header>
       <p class="eyebrow">Independent Scent Guide</p>
       <h1>The LARISE Scent Cross-Reference</h1>
       <p class="intro">
-        Welcome to the independent LARISE Fragrance Directory. This reference guide helps perfume enthusiasts identify the designer and niche fragrances associated with LARISE perfume numbers. The directory brings together 218 fragrance references across women's, men's, and niche or unisex collections. The comparisons are independent reference associations, not claims of identical formulas or performance.
+        Welcome to the independent LARISE Fragrance Directory. This reference guide helps perfume enthusiasts identify the designer and niche fragrances associated with <a href="https://www.larise.com/de/" target="_blank" rel="noopener">L&#x27;ARISÉ perfume numbers</a>. The directory brings together 218 fragrance references across <a href="womens-fragrances.html">women's</a>, <a href="mens-fragrances.html">men's</a>, and <a href="niche-unisex-fragrances.html">niche or unisex</a> collections. The comparisons are independent reference associations, not claims of identical formulas or performance.
       </p>
       <div class="quick-key" aria-label="Numbering Key">
-        <span><strong>002 – 201:</strong> Women's Line (149)</span>
-        <span><strong>406 – 499:</strong> Men's Line (59)</span>
-        <span><strong>700 – 709:</strong> Niche &amp; Unisex (10)</span>
+        <a href="womens-fragrances.html"><strong>002 – 201:</strong> Women's Line (149)</a>
+        <a href="mens-fragrances.html"><strong>406 – 499:</strong> Men's Line (59)</a>
+        <a href="niche-unisex-fragrances.html"><strong>700 – 709:</strong> Niche &amp; Unisex (10)</a>
       </div>
     </header>
 
     <main>
       <div class="controls" aria-label="Filter fragrance directory">
         <div class="search-box">
-          <label for="search-input" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search by LARISE number, brand, or fragrance</label>
+          <label for="search-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search by LARISE number, brand, or fragrance</label>
           <input type="search" id="search-input" placeholder="Search number, brand, or fragrance..." autocomplete="off">
         </div>
         <div class="filter-group" role="group" aria-label="Filter by line">
@@ -593,30 +694,60 @@
         <p class="empty-state" id="empty-state">No matching fragrances found. Try another number, brand, or line filter.</p>
       </section>
 
+      <section aria-label="Browse by Fragrance Line" class="category-grid">
+        <article class="info-card">
+          <h3>Women's Collection (002–201)</h3>
+          <p>Browse all 149 feminine fragrance references, from classic floral and oriental icons to modern designer releases.</p>
+          <a href="womens-fragrances.html">View Women's Fragrance List &rarr;</a>
+        </article>
+        <article class="info-card">
+          <h3>Men's Collection (406–499)</h3>
+          <p>Explore all 59 masculine fragrance references, covering fresh aromatic, woody, spicy, and evening scents.</p>
+          <a href="mens-fragrances.html">View Men's Fragrance List &rarr;</a>
+        </article>
+        <article class="info-card">
+          <h3>Niche &amp; Unisex (700–709)</h3>
+          <p>Inspect the 10 niche and shared-scent references inspired by luxury houses such as Creed, Tom Ford, and Amouage.</p>
+          <a href="niche-unisex-fragrances.html">View Niche &amp; Unisex List &rarr;</a>
+        </article>
+      </section>
+
       <section aria-label="About the LARISE fragrance directory" class="notes-section">
         <h2>About the LARISE Fragrance Directory</h2>
         <article class="note-item">
-          <h3>What is this directory?</h3>
-          <p>This is an independent fragrance reference project that helps users identify the designer and niche fragrances associated with LARISE reference numbers. It brings the available comparisons together in one organized directory.</p>
+          <h3>How LARISE Numbering Works</h3>
+          <p>LARISE organizes its catalog by three-digit reference numbers grouped into distinct ranges so shoppers can quickly tell which collection a bottle belongs to:</p>
+          <ul>
+            <li><strong>002 – 201 (Women's Line):</strong> 149 fragrances inspired by classic and contemporary women's designer perfumes.</li>
+            <li><strong>406 – 499 (Men's Line):</strong> 59 fragrances inspired by popular men's colognes and eaux de parfum.</li>
+            <li><strong>700 – 709 (Niche &amp; Unisex Line):</strong> 10 fragrances inspired by high-end niche and unisex compositions.</li>
+          </ul>
         </article>
         <article class="note-item">
           <h3>How should fragrance comparisons be interpreted?</h3>
-          <p>The listed comparisons are reference associations, not guarantees of identical ingredients, formulations, scent development, projection, or longevity. Fragrances can smell different depending on formulation, concentration, and individual perception.</p>
+          <p>The listed comparisons are independent reference associations, not guarantees of identical ingredients, formulations, scent development, projection, or longevity. Fragrances can smell different depending on concentration, skin chemistry, and batch variation.</p>
         </article>
         <article class="note-item">
           <h3>Is this an official LARISE website?</h3>
-          <p>No. This is an independent, unofficial reference directory. It is not affiliated with, endorsed by, or operated by LARISE or any of the fragrance brands mentioned. All third-party trademarks and brand names belong to their respective owners.</p>
+          <p>No. This is an independent, unofficial reference directory maintained for informational comparison. It is not affiliated with, endorsed by, or operated by L&#x27;ARISÉ or any of the designer brands mentioned. To browse current official product availability, packaging, and pricing, visit the <a href="https://www.larise.com/de/" target="_blank" rel="noopener">official L&#x27;ARISÉ online store</a>. All third-party trademarks and brand names belong to their respective owners.</p>
         </article>
         <article class="note-item">
-          <h3>Accuracy and updates</h3>
-          <p>Fragrance references may change or require correction. Users should verify individual comparisons against reliable sources. The directory should be reviewed and updated as better information becomes available.</p>
+          <h3>Verification, Accuracy &amp; External References</h3>
+          <p>Fragrance catalogs evolve over time as numbers are added or discontinued. Before purchasing, you can cross-check official number listings on <a href="https://www.larise.com/de/" target="_blank" rel="noopener">larise.com/de</a> or inspect detailed olfactory pyramids, accord breakdowns, and community reviews on fragrance encyclopedias such as <a href="https://www.fragrantica.com/" target="_blank" rel="noopener nofollow">Fragrantica</a> and <a href="https://www.parfumo.com/" target="_blank" rel="noopener nofollow">Parfumo</a>.</p>
         </article>
       </section>
     </main>
 
     <footer>
       <p>Independent Fragrance Cross-Reference &bull; Maintained for informational comparison only. All trademarks and brand names belong to their respective owners.</p>
-      <p><a href="llms.txt">AI-readable directory information</a></p>
+      <div class="footer-links">
+        <a href="index.html">Full Directory</a>
+        <a href="womens-fragrances.html">Women's List</a>
+        <a href="mens-fragrances.html">Men's List</a>
+        <a href="niche-unisex-fragrances.html">Niche &amp; Unisex List</a>
+        <a href="https://www.larise.com/de/" target="_blank" rel="noopener">Official L&#x27;ARISÉ Website (DE)</a>
+        <a href="llms.txt">AI-readable directory information</a>
+      </div>
     </footer>
   </div>
 
