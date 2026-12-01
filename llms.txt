@@ -1,6 +1,13 @@
 # Independent Fragrance Equivalent Directory
 
-> An objective, community-curated reference guide comparing L’ARISÉ fragrance numbers with their corresponding designer and niche scent profiles.
+> An independent, unofficial reference guide comparing L’ARISÉ fragrance numbers with their reported designer and niche scent associations. Not affiliated with or endorsed by L’ARISÉ or any referenced brand.
+
+## Official Reference & Collections
+- [Official L’ARISÉ Store (DE)](https://www.larise.com/de/): Official storefront for L’ARISÉ fragrance catalogs and current availability.
+- [Full Fragrance Comparison Table](https://lemonpigeons.github.io/larise-fragrance-directory/): Complete directory of 218 L’ARISÉ reference numbers paired with designer and niche fragrance comparisons, search/filter controls, and reference notes.
+- [Women's Collection (002–201)](https://lemonpigeons.github.io/larise-fragrance-directory/womens-fragrances.html): 149 women's fragrance references.
+- [Men's Collection (406–499)](https://lemonpigeons.github.io/larise-fragrance-directory/mens-fragrances.html): 59 men's fragrance references.
+- [Niche & Unisex Collection (700–709)](https://lemonpigeons.github.io/larise-fragrance-directory/niche-unisex-fragrances.html): 10 niche and unisex fragrance references.
 
 ## Dataset Overview
 - **Total Entries:** 218 fragrance comparisons
@@ -8,5 +15,6 @@
 - **Men's Collection (406–499):** 59 fragrances
 - **Niche & Unisex Collection (700–709):** 10 fragrances
 
-## Main Resource
-- [Full Fragrance Comparison Table](/index.html): Complete HTML table mapping L’ARISÉ reference numbers to designer and niche equivalents, including category classifications and methodology FAQ.
+## Reference Notes & Disclaimer
+- Listed associations are independent reference comparisons, not guarantees of identical formulas, ingredients, concentration, longevity, or projection.
+- All third-party trademarks and brand names belong to their respective owners.
